@@ -35,7 +35,7 @@ export function Page({ title, subtitle, back, action, children }: PageProps) {
   }, []);
 
   const backLink = back !== undefined && (
-    <Link to={back.to} className="back-link" viewTransition>
+    <Link to={back.to} className="back-link">
       <ChevronLeft size={22} strokeWidth={2.4} aria-hidden="true" />
       {back.label}
     </Link>

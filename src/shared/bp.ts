@@ -26,7 +26,7 @@ export const readingSchema = z
   })
   .strict()
   .refine((r) => r.systolic > r.diastolic, {
-    message: "Systolic must be higher than diastolic",
+    error: "Systolic must be higher than diastolic",
     path: ["diastolic"],
   });
 export type Reading = z.infer<typeof readingSchema>;

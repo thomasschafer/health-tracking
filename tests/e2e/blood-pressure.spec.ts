@@ -168,7 +168,15 @@ test.describe("offline", () => {
   test("keeps readings on the device while the laptop is unreachable", async ({ page }) => {
     await setSettings(page, 1, 0);
     const note = uniqueNote("offline");
+    // Cut the network only once the first load is done, or the app has no cached settings to
+    // fall back on and rightly uses the defaults.
+    const loaded = Promise.all(
+      ["/api/bp/sessions", "/api/settings", "/api/backup-status"].map((path) =>
+        page.waitForResponse((res) => new URL(res.url()).pathname === path && res.ok()),
+      ),
+    );
     await page.goto("/");
+    await loaded;
     await expect(page.getByRole("link", { name: "New blood pressure reading" })).toBeVisible();
     await page.route("**/api/**", (route) => route.abort("connectionrefused"));
 

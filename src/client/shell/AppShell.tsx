@@ -17,7 +17,7 @@ export function AppShell() {
       </main>
       <nav className="tab-bar" aria-label="Main">
         {TABS.map(({ to, label, icon: Icon, end }) => (
-          <NavLink key={to} to={to} end={end} className="tab" viewTransition>
+          <NavLink key={to} to={to} end={end} className="tab">
             <Icon size={24} aria-hidden="true" />
             <span>{label}</span>
           </NavLink>

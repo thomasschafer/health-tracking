@@ -14,7 +14,7 @@ export function Card({
 }) {
   if (to !== undefined) {
     return (
-      <Link to={to} className={`card card-link ${className}`} aria-label={label} viewTransition>
+      <Link to={to} className={`card card-link ${className}`} aria-label={label}>
         {children}
       </Link>
     );

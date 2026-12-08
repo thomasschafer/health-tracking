@@ -1,4 +1,4 @@
-import { StrictMode } from "react";
+import { StrictMode, ViewTransition } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { BpHistoryPage } from "./categories/bp/BpHistoryPage.tsx";
@@ -29,19 +29,21 @@ createRoot(root).render(
           <DataProvider>
             <ExportProvider>
               <NoticesProvider>
-                <Routes>
-                  <Route path="bp/new" element={<NewBpSessionPage />} />
-                  <Route element={<AppShell />}>
-                    <Route index element={<SummaryPage />} />
-                    <Route path="browse" element={<BrowsePage />} />
-                    <Route path="bp" element={<BpOverviewPage />} />
-                    <Route path="bp/history" element={<BpHistoryPage />} />
-                    <Route path="bp/report" element={<BpReportPage />} />
-                    <Route path="settings" element={<SettingsPage />} />
-                    <Route path="*" element={<p className="empty">Page not found.</p>} />
-                  </Route>
-                  <Route path="bp/:id" element={<EditBpSessionPage />} />
-                </Routes>
+                <ViewTransition default="page">
+                  <Routes>
+                    <Route path="bp/new" element={<NewBpSessionPage />} />
+                    <Route element={<AppShell />}>
+                      <Route index element={<SummaryPage />} />
+                      <Route path="browse" element={<BrowsePage />} />
+                      <Route path="bp" element={<BpOverviewPage />} />
+                      <Route path="bp/history" element={<BpHistoryPage />} />
+                      <Route path="bp/report" element={<BpReportPage />} />
+                      <Route path="settings" element={<SettingsPage />} />
+                      <Route path="*" element={<p className="empty">Page not found.</p>} />
+                    </Route>
+                    <Route path="bp/:id" element={<EditBpSessionPage />} />
+                  </Routes>
+                </ViewTransition>
               </NoticesProvider>
             </ExportProvider>
           </DataProvider>

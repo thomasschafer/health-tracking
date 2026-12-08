@@ -99,12 +99,7 @@ export function BpOverviewPage() {
       title="Blood pressure"
       back={{ to: "/", label: "Summary" }}
       action={
-        <Link
-          to="/bp/new"
-          className="round-button bp"
-          aria-label="New blood pressure reading"
-          viewTransition
-        >
+        <Link to="/bp/new" className="round-button bp" aria-label="New blood pressure reading">
           <Plus size={24} strokeWidth={2.4} aria-hidden="true" />
         </Link>
       }
@@ -195,7 +190,7 @@ export function BpOverviewPage() {
       <Section
         title="Recent"
         action={
-          <Link to="/bp/history" className="section-link" viewTransition>
+          <Link to="/bp/history" className="section-link">
             Show all <ChevronRight size={16} aria-hidden="true" />
           </Link>
         }

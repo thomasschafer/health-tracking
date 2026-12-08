@@ -47,7 +47,7 @@ export function ListRow({
   );
   if (to !== undefined) {
     return (
-      <Link to={to} className="list-row interactive" viewTransition>
+      <Link to={to} className="list-row interactive">
         {content}
       </Link>
     );

@@ -84,18 +84,18 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
-/* Page transitions, used by links with the viewTransition prop. */
-::view-transition-old(root),
-::view-transition-new(root) {
+/* Page transitions, used by links with the prop. */
+::view-transition-old(.page),
+::view-transition-new(.page) {
   animation-duration: 220ms;
   animation-timing-function: var(--ease);
 }
 
-::view-transition-old(root) {
+::view-transition-old(.page) {
   animation-name: vt-fade-out;
 }
 
-::view-transition-new(root) {
+::view-transition-new(.page) {
   animation-name: vt-fade-in;
 }
 

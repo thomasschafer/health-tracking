@@ -45,17 +45,12 @@ export function BpSummaryCard() {
     // so the two never nest (a link inside a link isn't valid).
     <div className="card summary-card">
       <div className="summary-card-header">
-        <Link to="/bp" className="category-name bp stretched-link" viewTransition>
+        <Link to="/bp" className="category-name bp stretched-link">
           <HeartPulse size={18} aria-hidden="true" />
           Blood pressure
           <ChevronRight size={16} className="summary-card-chevron" aria-hidden="true" />
         </Link>
-        <Link
-          to="/bp/new"
-          className="log-button"
-          aria-label="New blood pressure reading"
-          viewTransition
-        >
+        <Link to="/bp/new" className="log-button" aria-label="New blood pressure reading">
           <Plus size={16} strokeWidth={2.6} aria-hidden="true" />
           Log
         </Link>

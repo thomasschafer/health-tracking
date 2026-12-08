@@ -24,7 +24,7 @@ export function SessionRow({
   const takenAt = new Date(session.takenAt);
   const avg = averageReadings(session.readings);
   return (
-    <Link to={`/bp/${session.id}`} className="session-row" viewTransition>
+    <Link to={`/bp/${session.id}`} className="session-row">
       <PeriodIcon takenAt={takenAt} />
       <span className="session-main">
         <span className="session-value rounded-nums">
